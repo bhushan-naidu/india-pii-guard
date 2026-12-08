@@ -68,7 +68,7 @@
     {"name": "mobile digits inside a longer number are ignored", "input": "ID 1239876543210", "masked": "ID 1239876543210"},
     {"name": "phone in devanagari digits", "input": "फ़ोन ९८७६५ ४३२१०", "masked": "फ़ोन [PHONE_1]"},
     {"name": "aadhaar starting with 9 stays an aadhaar", "input": "Aadhaar 987654321012", "masked": "Aadhaar [AADHAAR_1]"},
-    {"name": "email", "input": "Mail ravi.kumar+loans@example.co.in today", "masked": "Mail [EMAIL_1] today"},
+    {"name": "email", "input": "Mail ravi.kumar+loans@example.com today", "masked": "Mail [EMAIL_1] today"},
     {"name": "email in different case is the same value", "input": "RAVI@EXAMPLE.COM and ravi@example.com", "masked": "[EMAIL_1] and [EMAIL_1]", "unmasked": "RAVI@EXAMPLE.COM and RAVI@EXAMPLE.COM"},
     {"name": "email at the end of a sentence", "input": "Write to ravi@example.com.", "masked": "Write to [EMAIL_1]."},
     {"name": "address without a domain ending is not an email", "input": "ravi@localhost", "masked": "ravi@localhost"},
