@@ -6,6 +6,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+- Synthetic email addresses now use the reserved `example.com` domain (RFC 2606) instead of `example.in` / `example.co.in`, which could belong to someone.
+
 ## [0.2.0] - 2026-12-05
 
 ### Added
