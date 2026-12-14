@@ -93,7 +93,14 @@ module IndiaPiiGuard
       normalize: ->(v) { v.upcase }
     )
 
-    ALL = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC].freeze
+    # EPIC (voter ID) uses a three-letter constituency code and seven digits.
+    VOTER_ID = Detector.new(
+      type: "VOTER_ID",
+      pattern: /(?<![\p{L}\p{M}\p{N}_])[A-Za-z]{3}\d{7}(?![\p{L}\p{M}\p{N}_])/,
+      normalize: ->(v) { v.upcase }
+    )
+
+    ALL = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC, VOTER_ID].freeze
     BY_NAME = ALL.to_h { |d| [d.type.downcase.to_sym, d] }.freeze
 
     # The names users pass to only: / except:, for example [:aadhaar, :gstin, :pan, :phone, :email, :ifsc].

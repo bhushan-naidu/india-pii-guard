@@ -3,7 +3,7 @@
 
 import type { Match } from "./detectors.js";
 
-const TOKEN = /\[[A-Z]+_\d+\]/g;
+const TOKEN = /\[[A-Z]+(?:_[A-Z]+)*_\d+\]/g;
 
 /**
  * Remembers which placeholder stands for which real value.

@@ -11,6 +11,7 @@ export {
   PHONE,
   EMAIL,
   IFSC,
+  VOTER_ID,
   ALL,
   DETECTOR_NAMES,
   chooseDetectors,

@@ -4,6 +4,24 @@
     { "name": "empty string", "input": "", "masked": "" },
     { "name": "no pii", "input": "Loan of 500000 approved on 2026-11-28.", "masked": "Loan of 500000 approved on 2026-11-28." },
 
+    {
+      "name": "voter IDs share a placeholder across cases and restore the first spelling",
+      "input": "EPIC:abc1234567, ABC1234567 (XyZ0000001)",
+      "masked": "EPIC:[VOTER_ID_1], [VOTER_ID_1] ([VOTER_ID_2])",
+      "unmasked": "EPIC:abc1234567, abc1234567 (XyZ0000001)"
+    },
+    {
+      "name": "voter IDs must be complete and standalone",
+      "input": "AB1234567 ABC123456 XABC1234567 9ABC1234567 ABC12345678 ABC1234567X _ABC1234567 ABC1234567é",
+      "masked": "AB1234567 ABC123456 XABC1234567 9ABC1234567 ABC12345678 ABC1234567X _ABC1234567 ABC1234567é"
+    },
+    {
+      "name": "choose voter ID by name",
+      "options": { "only": ["voter_id"] },
+      "input": "ABC1234567 ABCPE1234F",
+      "masked": "[VOTER_ID_1] ABCPE1234F"
+    },
+
     { "name": "pan basic", "input": "My PAN is ABCPE1234F.", "masked": "My PAN is [PAN_1]." },
     { "name": "pan after colon", "input": "PAN:ABCPE1234F", "masked": "PAN:[PAN_1]" },
     { "name": "two different pans", "input": "ABCPE1234F and XYZCA9876K", "masked": "[PAN_1] and [PAN_2]" },
