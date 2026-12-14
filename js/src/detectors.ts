@@ -130,7 +130,14 @@ export const IFSC: Detector = {
   normalize: (v) => v.toUpperCase(),
 };
 
-export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC];
+/** EPIC (voter ID) uses a three-letter constituency code and seven digits. */
+export const VOTER_ID: Detector = {
+  type: "VOTER_ID",
+  pattern: /(?<![\p{L}\p{M}\p{N}_])[A-Za-z]{3}\d{7}(?![\p{L}\p{M}\p{N}_])/gu,
+  normalize: (v) => v.toUpperCase(),
+};
+
+export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC, VOTER_ID];
 
 /** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "phone", "email", "ifsc"]. */
 export const DETECTOR_NAMES: readonly string[] = ALL.map((d) => d.type.toLowerCase());

@@ -11,7 +11,7 @@ class DetectorChoiceTest < Minitest::Test
   end
 
   def test_names
-    assert_equal %i[aadhaar gstin pan phone email ifsc], IndiaPiiGuard::Detectors.names
+    assert_equal %i[aadhaar gstin pan phone email ifsc voter_id], IndiaPiiGuard::Detectors.names
   end
 
   def test_symbols_and_strings_in_any_case

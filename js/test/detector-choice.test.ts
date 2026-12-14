@@ -5,7 +5,7 @@ import { expect, it } from "vitest";
 import { DETECTOR_NAMES, PAN, chooseDetectors, createGuard, mask } from "../src/index.js";
 
 it("lists the detector names", () => {
-  expect(DETECTOR_NAMES).toEqual(["aadhaar", "gstin", "pan", "phone", "email", "ifsc"]);
+  expect(DETECTOR_NAMES).toEqual(["aadhaar", "gstin", "pan", "phone", "email", "ifsc", "voter_id"]);
 });
 
 it("accepts names in any case", () => {
