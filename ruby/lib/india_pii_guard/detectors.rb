@@ -93,7 +93,21 @@ module IndiaPiiGuard
       normalize: ->(v) { v.upcase }
     )
 
-    ALL = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC].freeze
+    # Passport: one capital letter and 7 digits, for example A1234567 (all values here are synthetic).
+    # The run must stand alone and the letter must be capital, because eight characters like this
+    # also appear in product codes: "k1234567", "K12345678", "KL1234567", "K123456" and "K1234567A"
+    # are all left alone. ePassports are reported to use two letters and six digits; that shape is
+    # not masked yet.
+    # Passport: a passport keyword, then one capital letter and 7 digits. The number alone is also
+    # the shape of order, ticket and employee numbers ("Order A1234567"), so the keyword is what
+    # makes it a passport. Passport numbers carry no checksum to confirm them.
+    PASSPORT = Detector.new(
+      type: "PASSPORT",
+      pattern: /(?:passport|पासपोर्ट)(?: no\.?| number)?(?: is)?[:#]? ?(?<value>[A-Z]\d{7})(?![A-Za-z0-9])/i,
+      normalize: ->(v) { v.upcase }
+    )
+
+    ALL = [AADHAAR, GSTIN, PAN, PASSPORT, PHONE, EMAIL, IFSC].freeze
     BY_NAME = ALL.to_h { |d| [d.type.downcase.to_sym, d] }.freeze
 
     # The names users pass to only: / except:, for example [:aadhaar, :gstin, :pan, :phone, :email, :ifsc].

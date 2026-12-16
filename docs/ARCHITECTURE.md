@@ -82,6 +82,10 @@ Format: a local part, @, then a domain with at least one dot and an ending of tw
 
 Format: a 4-letter bank code, the digit 0, then a 6-character branch code, for example HDFC0001234. An IFSC is not personal on its own, but next to an account number it identifies one bank branch, so it is masked by default.
 
+### Passport detector
+
+Format: one capital letter and 7 digits, for example K1234567. The pattern is short enough to hit product codes, so a match must stand alone (no letter or digit next to it) and the letter must be capital: k1234567, K12345678, KL1234567, K123456 and K1234567A are all left alone. The key is upper case. ePassports are reported to use two letters and six digits; that shape is not masked yet.
+
 ### GSTIN detector
 
 Format: 2-digit state code, then the holder's PAN, then an entity number, the letter Z and a check character, for example 27ABCPE1234F1ZB.
@@ -113,7 +117,7 @@ The vault is the memory of the masking.
 
 ### Choosing detectors
 
-Each detector has a name taken from its type: aadhaar, gstin, pan, phone, email, ifsc. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
+Each detector has a name taken from its type: aadhaar, gstin, pan, passport, phone, email, ifsc. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
 
 ### Guard
 
