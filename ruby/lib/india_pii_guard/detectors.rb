@@ -78,6 +78,20 @@ module IndiaPiiGuard
       normalize: ->(v) { v.delete("^0-9")[-10..] }
     )
 
+    # UPI ID (VPA): a name or mobile number, "@", and a bank or payment app handle,
+    # for example 9876543210@ybl or ravi.kumar@okhdfcbank. The handle after "@" names the
+    # holder's bank or app, so the whole ID is personal data and is masked as one placeholder.
+    # A loose "name@word" pattern would also match ravi@localhost and user@host in logs, so
+    # only handles of the main UPI apps are accepted. The list was proposed when this
+    # detector was added (issue #20): ybl, ibl, axl, paytm, upi, apl, okhdfcbank, okicici,
+    # oksbi, okaxis. Add a handle when a real ID using it leaks.
+    UPI_HANDLES = %w[ybl ibl axl paytm upi apl okhdfcbank okicici oksbi okaxis].freeze
+    UPI = Detector.new(
+      type: "UPI",
+      pattern: /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._-]+@(?:#{UPI_HANDLES.join("|")})(?![A-Za-z0-9-]|\.[A-Za-z0-9])/i,
+      normalize: ->(v) { v.downcase }
+    )
+
     # Email: local part, @, a domain with at least one dot and a 2+ letter ending.
     EMAIL = Detector.new(
       type: "EMAIL",
@@ -93,10 +107,11 @@ module IndiaPiiGuard
       normalize: ->(v) { v.upcase }
     )
 
-    ALL = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC].freeze
+    # UPI comes before PHONE so a UPI ID wins when both claim the same text.
+    ALL = [AADHAAR, GSTIN, PAN, UPI, PHONE, EMAIL, IFSC].freeze
     BY_NAME = ALL.to_h { |d| [d.type.downcase.to_sym, d] }.freeze
 
-    # The names users pass to only: / except:, for example [:aadhaar, :gstin, :pan, :phone, :email, :ifsc].
+    # The names users pass to only: / except:, for example [:aadhaar, :gstin, :pan, :upi, :phone, :email, :ifsc].
     def self.names
       BY_NAME.keys
     end

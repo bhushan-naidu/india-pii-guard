@@ -7,6 +7,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Added
+- UPI ID (VPA) detector (`[UPI_1]`): the whole ID becomes one placeholder, including name-based IDs such as `ravi.kumar@okhdfcbank`, so the bank or app handle is no longer left visible. Only a short list of known handles matches, which keeps `ravi@localhost` and `user@host` unmasked.
 - Detectors can mask only a named group `value` in their pattern, keeping the rest of the match (such as a keyword before a number) visible. This makes keyword detectors possible without changing the existing ones.
 - `examples/article/`: the complete support-ticket example from the launch article, in Node and Ruby, checked by CI on every pull request.
 
