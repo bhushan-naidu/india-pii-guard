@@ -8,6 +8,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added
 - Detectors can mask only a named group `value` in their pattern, keeping the rest of the match (such as a keyword before a number) visible. This makes keyword detectors possible without changing the existing ones.
+- Passport detector (`[PASSPORT_1]`): a passport keyword followed by one capital letter and 7 digits, so order, ticket and employee numbers such as `A1234567` stay visible and stay masked only when a keyword names a passport (issue #13).
 - `examples/article/`: the complete support-ticket example from the launch article, in Node and Ruby, checked by CI on every pull request.
 
 ## [0.2.0] - 2026-12-05
