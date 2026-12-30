@@ -150,6 +150,19 @@ export const IFSC: Detector = {
 };
 
 /**
+ * Passport: a passport keyword (English or Devanagari), then one letter and 7 digits, for example
+ * "Passport no. K1234567" (all values here are synthetic). The number alone is also the shape of
+ * order, ticket and employee numbers ("Order A1234567"), so the keyword is what makes it a passport;
+ * only the number is masked and the keyword stays visible. Passport numbers carry no checksum.
+ * ePassports are reported to use two letters and six digits; that shape is not masked yet.
+ */
+export const PASSPORT: Detector = {
+  type: "PASSPORT",
+  pattern: /(?:passport|पासपोर्ट)(?: no\.?| number)?(?: is)? ?[:#-]? ?(?<value>[A-Z]\d{7})(?![A-Za-z0-9])/gi,
+  normalize: (v) => v.toUpperCase(),
+};
+
+/**
  * Voter ID (EPIC): a keyword (voter ID, EPIC or मतदाता), then three letters and seven digits, for
  * example "EPIC no. ABC1234567" (all values here are synthetic). Three letters and seven digits on
  * their own are also invoice, policy, claim and order numbers (INV1234567, POL1234567), so the
@@ -162,11 +175,10 @@ export const VOTER_ID: Detector = {
   normalize: (v) => v.toUpperCase(),
 };
 
-
 // UPI comes before PHONE so a UPI ID wins when both claim the same text.
-export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, UPI, PHONE, EMAIL, IFSC, VOTER_ID];
+export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, PASSPORT, UPI, PHONE, EMAIL, IFSC, VOTER_ID];
 
-/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "upi", "phone", "email", "ifsc", "voter_id"]. */
+/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "passport", "upi", "phone", "email", "ifsc", "voter_id"]. */
 export const DETECTOR_NAMES: readonly string[] = ALL.map((d) => d.type.toLowerCase());
 
 export interface DetectorChoice {
