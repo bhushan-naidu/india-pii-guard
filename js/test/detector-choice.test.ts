@@ -2,10 +2,17 @@
 //   mistakes.
 
 import { expect, it } from "vitest";
-import { DETECTOR_NAMES, PAN, chooseDetectors, createGuard, mask } from "../src/index.js";
+import * as api from "../src/index.js";
+import { ALL, DETECTOR_NAMES, PAN, chooseDetectors, createGuard, mask } from "../src/index.js";
 
 it("lists the detector names", () => {
   expect(DETECTOR_NAMES).toEqual(["aadhaar", "gstin", "pan", "passport", "upi", "phone", "email", "ifsc", "voter_id"]);
+});
+
+it("exports every built-in detector by its type name", () => {
+  for (const detector of ALL) {
+    expect((api as Record<string, unknown>)[detector.type], detector.type).toBe(detector);
+  }
 });
 
 it("accepts names in any case", () => {
