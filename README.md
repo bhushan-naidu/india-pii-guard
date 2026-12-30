@@ -30,6 +30,7 @@ Teams in lending, insurance, payments and healthcare want to use LLMs on custome
 | Passport | `Passport no. K1234567` | A passport keyword then one capital letter and 7 digits; the number alone is left alone because order, ticket and employee numbers share that shape | ✅ unreleased |
 | GSTIN | `27ABCPE1234F1ZB` | Check character must be valid; if it isn't, the PAN inside is still masked | ✅ v0.2 |
 | Email | `name@example.com` | Domain must have a dot and a 2+ letter ending | ✅ v0.2 |
+| UPI ID | `ravi.kumar@okhdfcbank` | The handle after `@` must be a known bank or app handle; the whole ID becomes one placeholder | ✅ v0.3 |
 | Bank account | `123456789012` | | 🗓️ planned |
 | Your own patterns | policy, proposal or loan numbers | | 🗓️ planned |
 
@@ -101,7 +102,7 @@ Every detector runs by default. Pick by name with `only` or `except`:
 ```ruby
 IndiaPiiGuard.mask(text, only: [:pan, :aadhaar])   # just these
 IndiaPiiGuard.mask(text, except: [:gstin])         # everything but these
-IndiaPiiGuard::Detectors.names  # => [:aadhaar, :gstin, :pan, :passport, :phone, :email, :ifsc]
+IndiaPiiGuard::Detectors.names  # => [:aadhaar, :gstin, :pan, :passport, :upi, :phone, :email, :ifsc]
 
 # App-wide default, for example in config/initializers/india_pii_guard.rb
 IndiaPiiGuard.configure { |c| c.except = [:gstin] }
