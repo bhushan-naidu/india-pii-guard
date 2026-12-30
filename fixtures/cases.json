@@ -94,7 +94,10 @@
 
     {"name": "passport", "input": "Passport K1234567 issued", "masked": "Passport [PASSPORT_1] issued"},
     {"name": "passport with other PII", "input": "PAN ABCPE1234F, passport K1234567", "masked": "PAN [PAN_1], passport [PASSPORT_1]"},
-    {"name": "passport is capital-only, so a lower-case code is ignored", "input": "k1234567", "masked": "k1234567"},
+    {"name": "a passport-shaped number without the keyword is ignored", "input": "Ref K1234567", "masked": "Ref K1234567"},
+    {"name": "passport keyword with a lower-case number is still masked", "input": "passport k1234567", "masked": "passport [PASSPORT_1]"},
+    {"name": "passport number after a dash", "input": "Passport Number - K1234567", "masked": "Passport Number - [PASSPORT_1]"},
+    {"name": "passport number after a colon", "input": "Passport No.: K1234567", "masked": "Passport No.: [PASSPORT_1]"},
     {"name": "eight digits after the letter is not a passport", "input": "K12345678", "masked": "K12345678"},
     {"name": "two letters before the digits is not a passport", "input": "KL1234567", "masked": "KL1234567"},
     {"name": "six digits after the letter is not a passport", "input": "K123456", "masked": "K123456"},

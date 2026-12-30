@@ -84,7 +84,7 @@ Format: a 4-letter bank code, the digit 0, then a 6-character branch code, for e
 
 ### Passport detector
 
-Format: one capital letter and 7 digits, for example K1234567. The pattern is short enough to hit product codes, so a match must stand alone (no letter or digit next to it) and the letter must be capital: k1234567, K12345678, KL1234567, K123456 and K1234567A are all left alone. The key is upper case. ePassports are reported to use two letters and six digits; that shape is not masked yet.
+Format: a passport keyword (passport or पासपोर्ट, optionally followed by no., number, is, a colon, # or a dash), then one letter and 7 digits, for example `Passport no. K1234567`. One letter and 7 digits on their own are also order, ticket and employee numbers, so without the keyword nothing is masked. It uses the named `value` group (see Keyword detectors below): only the number becomes `[PASSPORT_1]`, and the keyword stays visible. The number must not be followed by a letter or digit, so K12345678 and K1234567A are left alone. The key is upper case, so `k1234567` and `K1234567` share a placeholder. ePassports are reported to use two letters and six digits; that shape is not masked yet.
 
 ### GSTIN detector
 

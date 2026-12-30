@@ -150,21 +150,22 @@ export const IFSC: Detector = {
 };
 
 /**
- * Passport: one capital letter and 7 digits, for example A1234567 (all values here are synthetic).
- * The run must stand alone and the letter must be capital, because eight characters like this also
- * appear in product codes: "k1234567", "K12345678", "KL1234567", "K123456" and "K1234567A" are all
- * left alone. ePassports are reported to use two letters and six digits; that shape is not masked yet.
+ * Passport: a passport keyword (English or Devanagari), then one letter and 7 digits, for example
+ * "Passport no. K1234567" (all values here are synthetic). The number alone is also the shape of
+ * order, ticket and employee numbers ("Order A1234567"), so the keyword is what makes it a passport;
+ * only the number is masked and the keyword stays visible. Passport numbers carry no checksum.
+ * ePassports are reported to use two letters and six digits; that shape is not masked yet.
  */
 export const PASSPORT: Detector = {
   type: "PASSPORT",
-  pattern: /(?:passport|पासपोर्ट)(?: no\.?| number)?(?: is)?[:#]? ?(?<value>[A-Z]\d{7})(?![A-Za-z0-9])/gi,
+  pattern: /(?:passport|पासपोर्ट)(?: no\.?| number)?(?: is)? ?[:#-]? ?(?<value>[A-Z]\d{7})(?![A-Za-z0-9])/gi,
   normalize: (v) => v.toUpperCase(),
 };
 
 // UPI comes before PHONE so a UPI ID wins when both claim the same text.
 export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, PASSPORT, UPI, PHONE, EMAIL, IFSC];
 
-/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "upi", "phone", "email", "ifsc"]. */
+/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "passport", "upi", "phone", "email", "ifsc"]. */
 export const DETECTOR_NAMES: readonly string[] = ALL.map((d) => d.type.toLowerCase());
 
 export interface DetectorChoice {
