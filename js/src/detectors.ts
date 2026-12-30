@@ -149,10 +149,16 @@ export const IFSC: Detector = {
   normalize: (v) => v.toUpperCase(),
 };
 
-/** EPIC (voter ID) uses a three-letter constituency code and seven digits. */
+/**
+ * Voter ID (EPIC): a keyword (voter ID, EPIC or मतदाता), then three letters and seven digits, for
+ * example "EPIC no. ABC1234567" (all values here are synthetic). Three letters and seven digits on
+ * their own are also invoice, policy, claim and order numbers (INV1234567, POL1234567), so the
+ * keyword is what makes it a voter ID; only the number is masked and the keyword stays visible.
+ */
 export const VOTER_ID: Detector = {
   type: "VOTER_ID",
-  pattern: /(?<![\p{L}\p{M}\p{N}_])[A-Za-z]{3}\d{7}(?![\p{L}\p{M}\p{N}_])/gu,
+  pattern:
+    /(?:voter(?: id card| id| card)?|epic|मतदाता(?: पहचान पत्र)?)(?: no\.?| number)?(?: is)? ?[:#-]? ?(?<value>[A-Z]{3}\d{7})(?![\p{L}\p{M}\p{N}_])/giu,
   normalize: (v) => v.toUpperCase(),
 };
 
@@ -160,7 +166,7 @@ export const VOTER_ID: Detector = {
 // UPI comes before PHONE so a UPI ID wins when both claim the same text.
 export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, UPI, PHONE, EMAIL, IFSC, VOTER_ID];
 
-/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "upi", "phone", "email", "ifsc"]. */
+/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "upi", "phone", "email", "ifsc", "voter_id"]. */
 export const DETECTOR_NAMES: readonly string[] = ALL.map((d) => d.type.toLowerCase());
 
 export interface DetectorChoice {

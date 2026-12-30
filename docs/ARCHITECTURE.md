@@ -82,6 +82,10 @@ Format: a local part, @, then a domain with at least one dot and an ending of tw
 
 Format: a 4-letter bank code, the digit 0, then a 6-character branch code, for example HDFC0001234. An IFSC is not personal on its own, but next to an account number it identifies one bank branch, so it is masked by default.
 
+### Voter ID (EPIC) detector
+
+Format: a keyword (voter, voter ID, voter card, EPIC, मतदाता or मतदाता पहचान पत्र, optionally followed by no., number, is, a colon, # or a dash), then three letters and seven digits, for example `EPIC no. ABC1234567`. The Election Commission describes the number as a three-letter code and seven digits. The same shape is common in invoice, policy, claim and order numbers (INV1234567, POL1234567), so without the keyword nothing is masked. It uses the named `value` group: only the number becomes `[VOTER_ID_1]`, and the keyword stays visible. The key is upper case, so case variants share a placeholder.
+
 ### GSTIN detector
 
 Format: 2-digit state code, then the holder's PAN, then an entity number, the letter Z and a check character, for example 27ABCPE1234F1ZB.
@@ -113,7 +117,7 @@ The vault is the memory of the masking.
 
 ### Choosing detectors
 
-Each detector has a name taken from its type: aadhaar, gstin, pan, upi, phone, email, ifsc. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
+Each detector has a name taken from its type: aadhaar, gstin, pan, upi, phone, email, ifsc, voter_id. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
 
 ### Guard
 
