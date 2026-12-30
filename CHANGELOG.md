@@ -9,6 +9,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ### Added
 - UPI ID (VPA) detector (`[UPI_1]`): the whole ID becomes one placeholder, including name-based IDs such as `ravi.kumar@okhdfcbank`, so the bank or app handle is no longer left visible. Only a short list of known handles matches, which keeps `ravi@localhost` and `user@host` unmasked.
 - Detectors can mask only a named group `value` in their pattern, keeping the rest of the match (such as a keyword before a number) visible. This makes keyword detectors possible without changing the existing ones.
+- Passport detector (`[PASSPORT_1]`): a passport keyword followed by one letter and 7 digits. Order, ticket and employee numbers such as `A1234567` have the same shape, so a number is masked only when a keyword names it a passport (issue #13).
 - `examples/article/`: the complete support-ticket example from the launch article, in Node and Ruby, checked by CI on every pull request.
 
 ### Fixed

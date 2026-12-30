@@ -107,11 +107,22 @@ module IndiaPiiGuard
       normalize: ->(v) { v.upcase }
     )
 
+    # Passport: a passport keyword (English or Devanagari), then one letter and 7 digits, for example
+    # "Passport no. K1234567" (all values here are synthetic). The number alone is also the shape of
+    # order, ticket and employee numbers ("Order A1234567"), so the keyword is what makes it a
+    # passport; only the number is masked and the keyword stays visible. Passport numbers carry no
+    # checksum. ePassports are reported to use two letters and six digits; that shape is not masked yet.
+    PASSPORT = Detector.new(
+      type: "PASSPORT",
+      pattern: /(?:passport|पासपोर्ट)(?: no\.?| number)?(?: is)? ?[:#-]? ?(?<value>[A-Z]\d{7})(?![A-Za-z0-9])/i,
+      normalize: ->(v) { v.upcase }
+    )
+
     # UPI comes before PHONE so a UPI ID wins when both claim the same text.
-    ALL = [AADHAAR, GSTIN, PAN, UPI, PHONE, EMAIL, IFSC].freeze
+    ALL = [AADHAAR, GSTIN, PAN, PASSPORT, UPI, PHONE, EMAIL, IFSC].freeze
     BY_NAME = ALL.to_h { |d| [d.type.downcase.to_sym, d] }.freeze
 
-    # The names users pass to only: / except:, for example [:aadhaar, :gstin, :pan, :upi, :phone, :email, :ifsc].
+    # The names users pass to only: / except:, for example [:aadhaar, :gstin, :pan, :passport, :upi, :phone, :email, :ifsc].
     def self.names
       BY_NAME.keys
     end

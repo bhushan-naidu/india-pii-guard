@@ -82,6 +82,10 @@ Format: a local part, @, then a domain with at least one dot and an ending of tw
 
 Format: a 4-letter bank code, the digit 0, then a 6-character branch code, for example HDFC0001234. An IFSC is not personal on its own, but next to an account number it identifies one bank branch, so it is masked by default.
 
+### Passport detector
+
+Format: a passport keyword (passport or पासपोर्ट, optionally followed by no., number, is, a colon, # or a dash), then one letter and 7 digits, for example `Passport no. K1234567`. One letter and 7 digits on their own are also order, ticket and employee numbers, so without the keyword nothing is masked. It uses the named `value` group (see Keyword detectors below): only the number becomes `[PASSPORT_1]`, and the keyword stays visible. The number must not be followed by a letter or digit, so K12345678 and K1234567A are left alone. The key is upper case, so `k1234567` and `K1234567` share a placeholder. ePassports are reported to use two letters and six digits; that shape is not masked yet.
+
 ### GSTIN detector
 
 Format: 2-digit state code, then the holder's PAN, then an entity number, the letter Z and a check character, for example 27ABCPE1234F1ZB.
@@ -113,7 +117,7 @@ The vault is the memory of the masking.
 
 ### Choosing detectors
 
-Each detector has a name taken from its type: aadhaar, gstin, pan, upi, phone, email, ifsc. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
+Each detector has a name taken from its type: aadhaar, gstin, pan, passport, upi, phone, email, ifsc. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
 
 ### Guard
 
