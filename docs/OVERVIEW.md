@@ -51,6 +51,7 @@ Final answer:  Verified ABCPE1234F against 9876 5432 1012.
 - **Email addresses** (version 0.2).
 - **IFSC codes**, for example HDFC0001234 (version 0.2).
 - **Passport numbers**, for example K1234567: one letter and 7 digits after a passport keyword such as "Passport no." (unreleased).
+- **Voter IDs (EPIC)**, for example ABC1234567: three letters and 7 digits after a keyword such as "Voter ID" or "EPIC" (unreleased).
 
 Numbers written in the digits of nine Indian scripts, such as Devanagari (२३४५) or Tamil (௨௩௪௫), are detected too.
 

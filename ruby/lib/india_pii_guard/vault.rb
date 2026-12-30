@@ -8,7 +8,7 @@ module IndiaPiiGuard
   # It never leaves your process: only the masked text goes to the LLM.
   # Reuse one vault across a conversation so the same value keeps the same placeholder.
   class Vault
-    TOKEN = /\[[A-Z]+_\d+\]/
+    TOKEN = /\[[A-Z]+(?:_[A-Z]+)*_\d+\]/
 
     def initialize
       @token_by_key = {}

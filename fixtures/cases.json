@@ -4,6 +4,25 @@
     { "name": "empty string", "input": "", "masked": "" },
     { "name": "no pii", "input": "Loan of 500000 approved on 2026-11-28.", "masked": "Loan of 500000 approved on 2026-11-28." },
 
+    {"name": "voter id after the keyword", "input": "Voter ID: ABC1234567", "masked": "Voter ID: [VOTER_ID_1]"},
+    {"name": "epic number keyword", "input": "EPIC No. XYZ0000001 verified", "masked": "EPIC No. [VOTER_ID_1] verified"},
+    {"name": "voter id card number after a dash", "input": "Voter ID card number - ABC1234567", "masked": "Voter ID card number - [VOTER_ID_1]"},
+    {"name": "voter id keyword in Devanagari", "input": "मतदाता पहचान पत्र ABC१२३४५६७", "masked": "मतदाता पहचान पत्र [VOTER_ID_1]"},
+    {
+      "name": "voter IDs share a placeholder across cases and restore the first spelling",
+      "input": "EPIC:abc1234567, voter id ABC1234567, EPIC XyZ0000001",
+      "masked": "EPIC:[VOTER_ID_1], voter id [VOTER_ID_1], EPIC [VOTER_ID_2]",
+      "unmasked": "EPIC:abc1234567, voter id abc1234567, EPIC XyZ0000001"
+    },
+    {"name": "invoice, policy and claim numbers are not voter ids", "input": "Invoice INV1234567, policy POL1234567, claim CLM0001234", "masked": "Invoice INV1234567, policy POL1234567, claim CLM0001234"},
+    {"name": "voter id without the keyword is ignored", "input": "Ref ABC1234567", "masked": "Ref ABC1234567"},
+    {
+      "name": "voter IDs after the keyword must still be complete",
+      "input": "EPIC AB1234567, EPIC ABC123456, EPIC XABC1234567, EPIC ABC12345678, EPIC ABC1234567X, EPIC ABC1234567é",
+      "masked": "EPIC AB1234567, EPIC ABC123456, EPIC XABC1234567, EPIC ABC12345678, EPIC ABC1234567X, EPIC ABC1234567é"
+    },
+    {"name": "choose voter ID by name", "options": {"only": ["voter_id"]}, "input": "EPIC ABC1234567 ABCPE1234F", "masked": "EPIC [VOTER_ID_1] ABCPE1234F"},
+
     { "name": "pan basic", "input": "My PAN is ABCPE1234F.", "masked": "My PAN is [PAN_1]." },
     { "name": "pan after colon", "input": "PAN:ABCPE1234F", "masked": "PAN:[PAN_1]" },
     { "name": "two different pans", "input": "ABCPE1234F and XYZCA9876K", "masked": "[PAN_1] and [PAN_2]" },

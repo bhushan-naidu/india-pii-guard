@@ -93,7 +93,7 @@ Keep the vault where you keep the conversation: in memory, or in your own encryp
 
 ## 6. Choose which identifiers to mask
 
-By default every detector runs: aadhaar, gstin, pan, passport, upi, phone, email and ifsc. Choose by name, in any case.
+By default every detector runs: aadhaar, gstin, pan, passport, upi, phone, email, ifsc and voter_id. Choose by name, in any case.
 
 Mask only some identifiers:
 
