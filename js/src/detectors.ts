@@ -113,6 +113,25 @@ export const PHONE: Detector = {
   normalize: (v) => v.replace(/\D/g, "").slice(-10),
 };
 
+/**
+ * UPI ID (VPA): a name or mobile number, "@", and a bank or payment app handle,
+ * for example 9876543210@ybl or ravi.kumar@okhdfcbank. The handle after "@" names the
+ * holder's bank or app, so the whole ID is personal data and is masked as one placeholder.
+ * A loose "name@word" pattern would also match ravi@localhost and user@host in logs, so
+ * only handles of the main UPI apps are accepted. The list was proposed when this
+ * detector was added (issue #20): ybl, ibl, axl, paytm, upi, apl, okhdfcbank, okicici,
+ * oksbi, okaxis. Add a handle when a real ID using it leaks.
+ */
+const UPI_HANDLES = ["ybl", "ibl", "axl", "paytm", "upi", "apl", "okhdfcbank", "okicici", "oksbi", "okaxis"];
+export const UPI: Detector = {
+  type: "UPI",
+  pattern: new RegExp(
+    `(?<![A-Za-z0-9._%+-])[A-Za-z0-9._-]+@(?:${UPI_HANDLES.join("|")})(?![A-Za-z0-9-]|\\.[A-Za-z0-9])`,
+    "gi",
+  ),
+  normalize: (v) => v.toLowerCase(),
+};
+
 /** Email: local part, @, a domain with at least one dot and a 2+ letter ending. */
 export const EMAIL: Detector = {
   type: "EMAIL",
@@ -130,9 +149,10 @@ export const IFSC: Detector = {
   normalize: (v) => v.toUpperCase(),
 };
 
-export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC];
+// UPI comes before PHONE so a UPI ID wins when both claim the same text.
+export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, UPI, PHONE, EMAIL, IFSC];
 
-/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "phone", "email", "ifsc"]. */
+/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "upi", "phone", "email", "ifsc"]. */
 export const DETECTOR_NAMES: readonly string[] = ALL.map((d) => d.type.toLowerCase());
 
 export interface DetectorChoice {
