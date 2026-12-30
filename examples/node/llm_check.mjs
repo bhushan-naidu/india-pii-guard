@@ -23,7 +23,7 @@ const SAMPLES = [
   ["invoice", "Invoice to Ravi Traders, GSTIN 27ABCPE1234F1ZB. PAN on record ABCPE1234F. Remit to IFSC SBIN0005943."],
   ["pdf copy", "Applicant Aadhaar: 2345 6789 0124. Co-applicant Aadhaar: 9876 5432 1012. Mobile 0091 98765 43210."],
   ["hindi", `नमस्ते, मेरा आधार ${dev("2345 6789 0124")} है और फ़ोन ${dev("98765 43210")}। PAN: abcpe1234f`],
-  ["bank update", "Please change my salary account to IFSC HDFC0001234 and send the letter to priya.s@example.in. Phone 87654 32109."],
+  ["bank update", "Please change my salary account to IFSC HDFC0001234 and send the letter to priya.s@example.com. Phone 87654 32109."],
 ];
 
 const TOKEN = /\[[A-Z]+_\d+\]/g;
