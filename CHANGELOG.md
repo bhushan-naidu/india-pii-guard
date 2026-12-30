@@ -6,6 +6,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
 ### Added
 - UPI ID (VPA) detector (`[UPI_1]`): the whole ID becomes one placeholder, including name-based IDs such as `ravi.kumar@okhdfcbank`, so the bank or app handle is no longer left visible. Only a short list of known handles matches, which keeps `ravi@localhost` and `user@host` unmasked.
 - Voter ID (EPIC) detector (`[VOTER_ID_1]`): a keyword (voter ID, EPIC, मतदाता) followed by three letters and seven digits. Invoice, policy and claim numbers such as `POL1234567` have the same shape, so a number is masked only after a keyword (issue #12). Placeholders with an underscore in the type, such as `[VOTER_ID_1]`, are restored by unmask.
@@ -13,7 +15,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Passport detector (`[PASSPORT_1]`): a passport keyword followed by one letter and 7 digits. Order, ticket and employee numbers such as `A1234567` have the same shape, so a number is masked only when a keyword names it a passport (issue #13).
 - `examples/article/`: the complete support-ticket example from the launch article, in Node and Ruby, checked by CI on every pull request.
 
+### Changed
+- A UPI ID on a mobile number (`9876543210@ybl`) is now one `[UPI_1]` placeholder, counted under `UPI`. Before, only the number was masked (`[PHONE_1]@ybl`) and counted under `PHONE`. Turn the `upi` detector off to get the old result.
+- Development only: vitest 4.1.12 (was 3.2), which clears the npm audit warnings in the test tools. The published packages still have no runtime dependencies.
+
 ### Fixed
+- `PASSPORT` is exported from the npm package like every other detector, and a test in each language checks that every built-in detector can be imported by its type name.
 - Synthetic email addresses now use the reserved `example.com` domain (RFC 2606) instead of `example.in` / `example.co.in`, which could belong to someone.
 
 ## [0.2.0] - 2026-12-05

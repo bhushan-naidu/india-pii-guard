@@ -1,6 +1,6 @@
 {
   "name": "india-pii-guard",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Mask Indian PII (PAN, Aadhaar, ...) before text reaches an LLM, and restore it after.",
   "license": "MIT",
   "author": "Bhushan Naidu",
@@ -51,6 +51,6 @@
     "@types/node": "^26.6.11",
     "tsup": "^8.5.1",
     "typescript": "^7.0.2",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   }
 }

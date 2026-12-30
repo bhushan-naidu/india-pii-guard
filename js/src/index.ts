@@ -8,6 +8,7 @@ export {
   PAN,
   AADHAAR,
   GSTIN,
+  PASSPORT,
   UPI,
   PHONE,
   EMAIL,

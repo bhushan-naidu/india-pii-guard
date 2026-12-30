@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Installs india-pii-guard from npm for the Medium article example (ticket.mjs).",
   "dependencies": {
-    "india-pii-guard": "^0.2.0"
+    "india-pii-guard": "^0.3.0"
   }
 }

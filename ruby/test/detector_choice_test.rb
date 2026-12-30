@@ -10,6 +10,12 @@ class DetectorChoiceTest < Minitest::Test
     IndiaPiiGuard.reset_configuration!
   end
 
+  def test_every_built_in_detector_is_a_constant_named_after_its_type
+    IndiaPiiGuard::Detectors::ALL.each do |detector|
+      assert_same detector, IndiaPiiGuard::Detectors.const_get(detector.type), detector.type
+    end
+  end
+
   def test_names
     assert_equal %i[aadhaar gstin pan passport upi phone email ifsc voter_id], IndiaPiiGuard::Detectors.names
   end
